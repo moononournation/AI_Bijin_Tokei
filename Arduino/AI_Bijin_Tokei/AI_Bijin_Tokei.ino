@@ -7,6 +7,7 @@
  * Arduino_GFX: https://github.com/moononournation/Arduino_GFX.git
  ******************************************************************************/
 
+// Dev Device Pins: <https://github.com/moononournation/Dev_Device_Pins.git>
 /* Uncomment one and only one below Dev Device pins header */
 // #include <PINS_MAKERFABS_ESP32_S3_TFT_4_0.h>
 #include <PINS_ESP32-C5-LCD-2_73.h>
@@ -26,7 +27,7 @@ RTC_CLASS rtc;
 
 #include <minIniFS.h>
 char* iniFileName = "/settings.ini";
-long gmtOffset_sec;
+long gmtOffset_sec = 8 * 60 * 60 * 1000; // default to GMT+8
 char ssid_name[33];
 char ssid_password[33];
 
@@ -163,8 +164,8 @@ void setup()
   minIniFS ini(iniFileName);
   ini_FS((fs::FS&)FILESYSTEM);
   // ini.showKeysValues();
-  ini_gets("wifi", "SSID_NAME", "", ssid_name, 255, iniFileName);
-  ini_gets("wifi", "SSID_PASSWORD", "", ssid_password, 255, iniFileName);
+  ini_gets("wifi", "SSID_NAME", "YourAP", ssid_name, 255, iniFileName);
+  ini_gets("wifi", "SSID_PASSWORD", "PleaseInputYourPasswordHere", ssid_password, 255, iniFileName);
   gmtOffset_sec = ini_getl("time", "timezone", 0, iniFileName) * 60 * 60 * 1000;
   Serial.printf("wifi settings: %s, %s\n", ssid_name, ssid_password);
   Serial.printf("gmtOffset_sec: %ld\n", gmtOffset_sec);
